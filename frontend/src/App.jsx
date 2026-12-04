@@ -8,6 +8,7 @@ import 水位钉 from "./pages/水位钉.jsx";
 import 溢弃策 from "./pages/溢弃策.jsx";
 import 补传轨 from "./pages/补传轨.jsx";
 import 缓核对 from "./pages/缓核对.jsx";
+import 借照 from "./pages/借照.jsx";
 
 const 链 = [
   ["/", "缓情屏"],
@@ -18,6 +19,7 @@ const 链 = [
   ["/溢弃策", "溢弃策"],
   ["/补传轨", "补传轨"],
   ["/缓核对", "缓核对"],
+  ["/借照", "借照"],
 ];
 
 export default function App() {
@@ -51,6 +53,7 @@ export default function App() {
           <Route path="/溢弃策" element={<溢弃策 />} />
           <Route path="/补传轨" element={<补传轨 />} />
           <Route path="/缓核对" element={<缓核对 />} />
+          <Route path="/借照" element={<借照 />} />
         </Routes>
       </main>
     </div>

@@ -27,6 +27,22 @@ class 窗体(BaseModel):
     窗号: str = ""
 
 
+class 借照体(BaseModel):
+    本环号: str = 边缓栈.本环号
+    邻环号: str = 边缓栈.邻环号
+
+
+class 销照体(BaseModel):
+    护照号: str
+
+
+class 借容体(BaseModel):
+    护照号: str
+    条数: int = Field(default=1, ge=1, le=16)
+    本环号: str = 边缓栈.本环号
+    邻环号: str = 边缓栈.邻环号
+
+
 def _run(fn, *a, **k):
     c = 连接()
     try:
@@ -90,3 +106,38 @@ def 缓核对():
 @api.get("/api/列表/{name}")
 def 列表(name: str):
     return _run(边缓栈.列表, name)
+
+
+# ---------------------------------------------------------------------------
+# 借容护照：借容入口与本环灌帧入口拆开。
+# ---------------------------------------------------------------------------
+
+@api.post("/api/发借照")
+def 发借照(body: 借照体):
+    return _run(边缓栈.发借照, body.本环号, body.邻环号)
+
+
+@api.post("/api/销借照")
+def 销借照(body: 销照体):
+    return _run(边缓栈.销借照, body.护照号)
+
+
+@api.post("/api/借容灌帧")
+def 借容灌帧(body: 借容体):
+    return _run(
+        边缓栈.借容灌帧,
+        body.护照号,
+        body.条数,
+        body.本环号,
+        body.邻环号,
+    )
+
+
+@api.post("/api/写半照")
+def 写半照(body: 借照体):
+    return _run(边缓栈.写半照, body.本环号, body.邻环号)
+
+
+@api.post("/api/清半照")
+def 清半照():
+    return _run(边缓栈.清半照)

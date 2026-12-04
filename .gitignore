@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地库与测试数据
+backend/data/
+backend/data-*/
+
+# Node
+node_modules/
+frontend/dist/
+
+# 编辑器
+.DS_Store
+*.swp

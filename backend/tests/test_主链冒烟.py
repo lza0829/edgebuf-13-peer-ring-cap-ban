@@ -19,9 +19,29 @@ def client():
         yield c
 
 
-def test_清场与灌帧(client):
+def _腾空本环(client):
+    """新预置本环即满；补传落云整环腾空，才能走普通灌帧路径。"""
+    client.post("/api/钉确认水位", json={"到序": 0})
+    client.post("/api/开补传窗", json={})
+    client.post("/api/冲补一截", json={})
+
+
+def test_预置本环满与满拒(client):
     r = client.post("/api/清场归零")
     assert r.status_code == 200
+    情 = r.json()
+    assert 情["本环满徽"] == "满"
+    assert 情["环已用"] == 情["环容量"]
+    assert 情["邻环已用"] == 0
+    # 满环再灌固定红：借容护照空。
+    r = client.post("/api/灌一撮帧", json={"条数": 1})
+    assert r.status_code == 400
+    assert r.json()["detail"] == "借容护照空"
+
+
+def test_清场与灌帧(client):
+    client.post("/api/清场归零")
+    _腾空本环(client)
     r = client.post("/api/灌一撮帧", json={"条数": 3})
     assert r.status_code == 200
     body = r.json()
@@ -31,10 +51,14 @@ def test_清场与灌帧(client):
 
 def test_水位补传云落(client):
     client.post("/api/清场归零")
-    client.post("/api/灌一撮帧", json={"条数": 4})
-    r = client.post("/api/钉确认水位", json={})
+    # 预置 8 帧在环（尾序 8）；只确认到第 6 序，补传窗才有 7..8 段。
+    client.post("/api/钉确认水位", json={"到序": 6})
+    r = client.post("/api/开补传窗", json={})
     assert r.status_code == 200
-    assert r.json()["已确认序"] >= 1
+    r = client.post("/api/冲补一截", json={})
+    assert r.status_code == 200
+    assert r.json()["落数"] >= 1
+    # 落 2 帧腾 2 位，再灌 2 帧（序 9、10），再开一段补传。
     client.post("/api/灌一撮帧", json={"条数": 2})
     r = client.post("/api/开补传窗", json={})
     assert r.status_code == 200

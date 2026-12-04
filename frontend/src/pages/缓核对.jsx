@@ -27,6 +27,9 @@ export default function 缓核对() {
           <li><b>{String(k.环占用对齐)}</b><span>环占用对齐</span></li>
           <li><b>{String(k.水位未越尾)}</b><span>水位未越尾</span></li>
           <li><b>{String(k.半截脏)}</b><span>半截脏</span></li>
+          <li><b>{String(k.借照通)}</b><span>借照通</span></li>
+          <li><b>{String(k.借照半写数)}</b><span>借照半写数</span></li>
+          <li><b>{String(k.本环已用未抬)}</b><span>本环已用未抬</span></li>
           <li><b>{k.云落行}</b><span>云落行</span></li>
         </ul>
       )}
